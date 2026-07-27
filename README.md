@@ -67,6 +67,11 @@ The framework encodes career guidance best practices, including structured evalu
 - LaTeX distribution with `lualatex` and `xelatex`: [TeX Live](https://tug.org/texlive/), [MacTeX](https://tug.org/mactex/), [TinyTeX](https://yihui.org/tinytex/), or [MiKTeX](https://miktex.org/). The CV compiles with `lualatex` (pdflatex often fails on modern MiKTeX installs with `fontawesome5` font-expansion errors); the cover letter compiles with `xelatex` because `cover.cls` requires `fontspec`. If using a minimal TeX install such as TinyTeX or BasicTeX, install the extra packages listed in [SETUP.md](SETUP.md#minimal-tex-install-tinytexbasictex).
 - Optional: `pdftotext` from [poppler](https://poppler.freedesktop.org/) (macOS: `brew install poppler`, Debian/Ubuntu: `apt install poppler-utils`, Windows: `choco install poppler`) — used by `/apply`'s ATS parseability check on the compiled CV. If missing, the check degrades gracefully to a visual keyword review.
 
+On Windows, `.\tools\setup_windows_document_runtime.ps1` installs the pinned,
+user-scoped MiKTeX and Poppler packages documented in [SETUP.md](SETUP.md).
+Run `.\tools\compile_synthetic_documents.ps1` for a private, ignored,
+non-submitting end-to-end document smoke test.
+
 ## Quick start
 
 ### 1. Fork and clone
