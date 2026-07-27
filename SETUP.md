@@ -247,19 +247,23 @@ This creates `salary_data.json` which the `/apply` workflow uses for salary benc
 
 ## 6. Test the workflow
 
-Find a job posting you're interested in, then:
+The reliable primary path is to paste a full job description:
 
 ```
-/apply https://jobindex.dk/job/1234567
+/scrape [paste job posting text here]
+/rank
 ```
 
-Or paste the job description directly:
+Then use `/apply` on the selected manual import. A source URL is optional. You can
+also validate the complete import/gate/rank/recommendation path without writing
+application documents:
 
-```
-/apply [paste job posting text here]
+```bash
+python tools/job_workflow.py dry-run --file tests/fixtures/synthetic_fullstack_intern_hcmc.md --json
 ```
 
-Claude will:
+The checked-in fixture is synthetic test data, not a real open vacancy. For a real
+posting, Claude will:
 1. Evaluate the fit against your profile
 2. Ask if you want to proceed
 3. Draft a tailored CV and cover letter

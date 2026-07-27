@@ -112,10 +112,25 @@ claude
 ### 4. Search for jobs
 
 ```bash
-/scrape
+/scrape <paste the full job description here>
 ```
 
-This searches multiple job portals for positions matching your profile, deduplicates results, and presents them sorted by fit. Pick a match to run `/apply` on it directly — or, when a scrape returns more jobs than you want to eyeball, run `/rank` to batch-score them all against the fit framework and get a ranked shortlist first.
+Pasted full descriptions are the reliable primary import path: the workflow stores
+the raw text locally, deduplicates it, and keeps it available to `/rank` and `/apply`
+without depending on a portal. Run `/scrape` without pasted text for optional portal
+discovery. Pick a match to run `/apply` on it directly — or use `/rank` to batch-score
+the imported jobs against the full fit framework.
+
+For a deterministic, non-submitting validation run:
+
+```bash
+python tools/job_workflow.py dry-run --file tests/fixtures/synthetic_fullstack_intern_hcmc.md --json
+```
+
+The fixture is clearly marked synthetic and is not a real vacancy. The command
+imports it in memory, evaluates hard gates, calculates the documented weighted
+score, and produces an application recommendation without creating documents or
+sending an application.
 
 ### 5. Apply to a job
 
@@ -123,7 +138,8 @@ This searches multiple job portals for positions matching your profile, deduplic
 /apply https://jobindex.dk/job/1234567
 ```
 
-If the URL can't be fetched (some job portals block automated access), you can paste the job description directly instead:
+Pasting the job description is preferred. A URL remains supported, but if it cannot
+be fetched the workflow stops and asks for the full text rather than guessing:
 
 ```bash
 /apply <paste the full job description here>
