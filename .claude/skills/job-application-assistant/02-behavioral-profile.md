@@ -1,54 +1,69 @@
 ---
 framework_version: 1.0.0
+careerpilot_profile_version: 1.0.0
 ---
 
-# Behavioral Profile
+# Behavioral Profile — Nguyen Hoang Long
 
-<!-- SETUP: This file is populated by running /setup -->
-<!-- You can use results from PI, DISC, Myers-Briggs, StrengthsFinder, or a self-assessment -->
+## Evidence status
 
-## Overview
-[YOUR_NAME]'s behavioral assessment identifies them as a **[PROFILE_TYPE]** pattern. [1-2 SENTENCE_SUMMARY].
+No formal PI, DISC, Myers-Briggs, StrengthsFinder, or equivalent assessment has been supplied. Everything below is an **inference to review**, based on the CV, project history, and stated internship preferences. Do not present these as psychometric facts.
 
-## Core Behavioral Drives
+## Inferred working style
 
-| Drive | Level | Meaning |
-|-------|-------|---------|
-| [DRIVE_1] | [LEVEL] | [DESCRIPTION] |
-| [DRIVE_2] | [LEVEL] | [DESCRIPTION] |
-| [DRIVE_3] | [LEVEL] | [DESCRIPTION] |
-| [DRIVE_4] | [LEVEL] | [DESCRIPTION] |
+- **Practical builder:** Prefers learning by creating working products and resolving concrete implementation problems
+- **Persistent debugger:** Project evidence repeatedly mentions resolving database, routing, API, rendering, and performance issues
+- **Collaborative student contributor:** Has participated in team planning, task division, documentation, testing, and presentations
+- **Structured learner:** Combines university coursework, professional IT training, and self-contained software/ML projects
 
-## Strongest Behaviors
-- **[BEHAVIOR_1]:** [DESCRIPTION]
-- **[BEHAVIOR_2]:** [DESCRIPTION]
-- **[BEHAVIOR_3]:** [DESCRIPTION]
+## How Long is likely to work best
 
-## How You Work Best
-- [ENVIRONMENT_PREFERENCE_1]
-- [ENVIRONMENT_PREFERENCE_2]
-- [ENVIRONMENT_PREFERENCE_3]
+- Clear tasks with visible acceptance criteria
+- A team where a senior developer reviews code and explains trade-offs
+- Regular feedback rather than an unsupervised internship
+- Opportunities to touch frontend, backend, API, and database layers
+- Hybrid or remote flexibility that is compatible with a 3-4 day study schedule
 
-## Growth Areas (frame positively in applications)
-- **[AREA_1]:** [HOW_TO_FRAME_IT_POSITIVELY]
-- **[AREA_2]:** [HOW_TO_FRAME_IT_POSITIVELY]
+## Growth areas — frame honestly
 
-## Mapping to Job Posting Language
+- **Commercial experience:** Position academic and personal work as evidence of learning speed and implementation ability, not as equivalent to years in production
+- **Breadth versus depth:** Emphasize the strongest full-stack stack first; avoid listing every technology at equal proficiency
+- **Impact metrics:** Collect measurable results such as test count, feature count, performance improvements, users, deployment status, or team contribution
+- **Asking for support:** In interviews, state that code review and mentorship are priorities because they accelerate professional engineering habits
 
-When a job posting mentions these keywords, it's a **strong behavioral fit**:
-- [KEYWORD_OR_PHRASE_THAT_MATCHES_YOUR_STYLE]
-- [ANOTHER_KEYWORD]
+## Strong-fit posting language
 
-When a job posting mentions these, flag as **potential friction** (not deal-breaker):
-- [KEYWORD_OR_PHRASE_THAT_MIGHT_CLASH]
-- [ANOTHER_KEYWORD]
+Positive signals:
 
-## Management Style Preferences
-- [WHAT_MANAGEMENT_STYLE_WORKS_FOR_YOU]
-- [WHAT_DOESN'T_WORK]
+- mentorship
+- code review
+- collaborative engineering team
+- hands-on product development
+- intern-friendly onboarding
+- learning and feedback
+- frontend/backend integration
+- REST API and relational database work
+- flexible, hybrid, or remote schedule
 
-## Using This in Applications
-- **Cover letters:** [HOW_TO_WEAVE_IN_BEHAVIORAL_STRENGTHS]
-- **CV:** [WHAT_TO_EMPHASIZE]
-- **Interviews:** [WHAT_STAR_EXAMPLES_TO_USE]
-- **Don't overstate:** [WHAT_NOT_TO_CLAIM]
+## Potential friction
+
+Flag for discussion:
+
+- must work five fixed weekdays
+- immediate full-time availability
+- independent ownership with no supervision from day one
+- maintenance-only or data-entry-heavy internship
+- hard requirement for multiple years of commercial experience
+- vague role with no named engineering responsibilities
+
+## Management preferences
+
+- Best fit: clear priorities, approachable senior support, regular review, and increasing responsibility
+- Poor fit: no mentor, unclear expectations, no feedback loop, or work unrelated to software development
+
+## Application use
+
+- **CV:** Emphasize implementation, debugging, teamwork, and documented project delivery
+- **Cover letter:** Express readiness to contribute while learning from code review and real engineering workflows
+- **Interview:** Use FoodStory and student team examples; state gaps directly and bridge them to adjacent project evidence
+- **Do not overstate:** leadership authority, commercial ownership, production scale, or unconfirmed repository features

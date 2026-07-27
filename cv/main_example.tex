@@ -1,169 +1,83 @@
-%% Example CV - [YOUR_NAME]
-%% Comprehensive overview of all competencies, experience, and achievements.
-%% Use as a master reference when tailoring role-specific CVs.
-%%
-%% SETUP: Run /setup to populate this with your actual information.
+%% CareerPilot public-safe master CV — Nguyen Hoang Long
+%% Private phone/email are intentionally not committed.
+%% Create tailored local copies and fill contact data from documents/private/contact.md.
 %% Compile with: lualatex main_example.tex
-%% (pdflatex often fails on modern MiKTeX with fontawesome5 font-expansion errors.)
 
-\documentclass[11pt,a4paper,sans]{moderncv}
+\documentclass[10pt,a4paper,sans]{moderncv}
 \moderncvstyle{banking}
 \moderncvcolor{blue}
 
-% Force both first and last name AND section headings to render in moderncv
-% blue (color1). Default banking on lualatex+MiKTeX leaves these black, which
-% looks inconsistent with the rest of the blue accent scheme.
-\renewcommand*{\firstnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{color1}#1}}
-\renewcommand*{\lastnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{color1}#1}}
+\renewcommand*{\firstnamestyle}[1]{{\fontsize{30}{32}\bfseries\upshape\color{color1}#1}}
+\renewcommand*{\lastnamestyle}[1]{{\fontsize{30}{32}\bfseries\upshape\color{color1}#1}}
 \renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
 
 \usepackage[utf8]{inputenc}
+\usepackage[scale=0.84]{geometry}
 \usepackage{hyperref}
 \hypersetup{
-    colorlinks=true,
-    linkcolor=blue,
-    filecolor=magenta,
-    urlcolor=blue,
-    pdftitle={[YOUR_NAME] - CV},
-    pdfpagemode=FullScreen,
+  colorlinks=true,
+  urlcolor=blue,
+  pdftitle={Nguyen Hoang Long - CV}
 }
-\usepackage[scale=0.80]{geometry}
-\usepackage{import}
 
-% personal data
-\name{[First]}{[Last]}
-\address{[Your Address, City, Country]}{}{}
-\phone[mobile]{[+XX XXXXXXXXXX]}
-\email{[your.email@example.com]}
-\extrainfo{\href{[https://linkedin.com/in/your-profile]}{LinkedIn}, \href{[https://github.com/your-username]}{GitHub}}
+\name{Nguyen Hoang}{Long}
+\address{Ho Chi Minh City, Vietnam}{}{}
+\phone[mobile]{[PRIVATE PHONE - documents/private/contact.md]}
+\email{[PRIVATE EMAIL - documents/private/contact.md]}
+\extrainfo{\href{https://linkedin.com/in/long-nguyen-7135b73a4}{LinkedIn} \quad
+\href{https://github.com/hoanglong212}{GitHub}}
 
 \begin{document}
-
 \makecvtitle
+\vspace{-9pt}
 
-% ============================================================
-%     PROFILE STATEMENT
-% ============================================================
+\small{Information Technology student with hands-on full-stack project experience using Vue.js, Node.js, Express.js, REST APIs, JWT authentication, and MySQL. Built responsive interfaces and relational application features, and debugged issues across frontend, backend, routing, API, rendering, and database layers. Seeking a part-time Full-stack or Web Developer internship in Ho Chi Minh City, hybrid, or remote; available 3--4 days per week from August 2026.}
 
-\vspace{6pt}
-\small{[Write a 3-5 line profile statement tailored to the role you're applying for. Focus on what makes you uniquely qualified. Example: "Data scientist with a PhD in [field] and X years of industry experience. Combines deep domain expertise in [domain] with strong applied machine learning and Python development skills. Experienced in developing end-to-end ML pipelines, from data ingestion to stakeholder-facing dashboards."]}
-
-% ============================================================
-%     CORE COMPETENCIES
-% ============================================================
-
-\section{Core Competencies}
-\vspace{1pt}
+\section{Technical Skills}
 \begin{itemize}
-
-\item \textbf{[Skill Category 1]}: [Specific skills, frameworks, tools. Be concrete.]
-
-\item \textbf{[Skill Category 2]}: [Specific skills, frameworks, tools.]
-
-\item \textbf{[Skill Category 3]}: [Specific skills, frameworks, tools.]
-
-\item \textbf{[Skill Category 4]}: [Domain expertise, methods, approaches.]
-
-\item \textbf{[Skill Category 5]}: [Tools, platforms, software.]
-
+\item \textbf{Frontend:} HTML5, CSS3, JavaScript, Vue.js/Vue 3, Vite, Pinia, Bootstrap, responsive web design
+\item \textbf{Backend:} Node.js, Express.js, RESTful APIs, JWT authentication; Laravel/PHP exposure
+\item \textbf{Database:} MySQL, SQL, ERD design, normalization, relational modelling
+\item \textbf{AI/Data:} Python, machine learning and NLP fundamentals, preprocessing, feature extraction, model evaluation
+\item \textbf{Tools:} Git, Postman, VS Code, KNIME; basic AWS EC2/S3/RDS/VPC knowledge
 \end{itemize}
+\vspace{-4pt}
 
-% ============================================================
-%     PROFESSIONAL EXPERIENCE
-% ============================================================
-
-\section{Professional Experience}
-\vspace{3pt}
+\section{Selected Projects}
 \begin{itemize}
-
-% --- Most Recent Role ---
-\item{\cventry{[YYYY--Present]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+\item \textbf{FoodStory — Full-stack Recipe Sharing Application}\\
+Vue.js, Node.js, Express.js, MySQL, Bootstrap, JWT
 \begin{itemize}
-    \item [Achievement or responsibility 1 - be specific, use numbers where possible]
-    \item [Achievement or responsibility 2]
-    \item [Achievement or responsibility 3]
-    \item [Achievement or responsibility 4]
-\end{itemize}}}
-
-\vspace{3pt}
-
-% --- Previous Role ---
-\item{\cventry{[YYYY--YYYY]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
-\begin{itemize}
-    \item [Achievement or responsibility 1]
-    \item [Achievement or responsibility 2]
-    \item [Achievement or responsibility 3]
-\end{itemize}}}
-
-\vspace{3pt}
-
-% --- Earlier Role ---
-\item{\cventry{[YYYY--YYYY]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
-\begin{itemize}
-    \item [Achievement or responsibility 1]
-    \item [Achievement or responsibility 2]
-\end{itemize}}}
-
+\item Built responsive recipe, authentication, profile, news, and admin-related interfaces with reusable components and routing.
+\item Implemented search/filter, pagination, ratings, comments, and favourites; designed REST API structures and integrated relational MySQL data.
+\item Debugged database, routing, API, rendering, and performance issues across the application stack.
 \end{itemize}
-
-% ============================================================
-%     EDUCATION
-% ============================================================
+\item \textbf{Digit Recognition App — Python Machine Learning}\\
+Prepared image data through reshaping, normalization, and train/test splitting; trained and evaluated a supervised digit classifier.
+\item \textbf{Spam Detector — Python/NLP}\\
+Cleaned and vectorized text, trained a spam classifier, and evaluated predictions on unseen messages.
+\end{itemize}
+\vspace{-4pt}
 
 \section{Education}
-\vspace{1pt}
 \begin{itemize}
-
-\item{\cventry{[YYYY--YYYY]}{[Degree] in [Field]}{[Institution]}{[City, Country]}{}{\vspace{1pt}
-Thesis: ``[Thesis Title].'' [Brief description of research focus.]
-}}
-
-\vspace{3pt}
-
-\item{\cventry{[YYYY--YYYY]}{[Degree] in [Field]}{[Institution]}{[City, Country]}{}{\vspace{1pt}
-[Brief description or key topics.]
-}}
-
+\item \textbf{Bachelor of Information Technology}, Swinburne University of Technology Vietnam\\
+In progress, expected 2027. Relevant study: Web Development, Database Design, Cloud Computing Architecture, OOP, Data Visualisation, Software Engineering, and Interface Design.
+\item \textbf{Aptech Master Program — Professional IT Training}, Aptech Computer Education\\
+In progress, expected 2027. Practical training in programming, software development, and database concepts.
 \end{itemize}
+\vspace{-4pt}
 
-% ============================================================
-%     LANGUAGES
-% ============================================================
-
-\section{Languages}
-\vspace{1pt}
+\section{Experience and Activities}
 \begin{itemize}
-\item [Language 1] (native), [Language 2] (fluent), [Language 3] (intermediate).
+\item \textbf{Student Software Project Team Member}, Swinburne University of Technology Vietnam (2025--2026)\\
+Contributed to requirements, planning, UI improvements, database design, testing, documentation, team task division, reports, and presentations.
 \end{itemize}
+\vspace{-4pt}
 
-% ============================================================
-%     PUBLICATIONS (optional)
-% ============================================================
-
-\section{Publications}
-\vspace{1pt}
+\section{Languages and Certification}
 \begin{itemize}
-\item [Author(s)] ([Year]). [Title]. [Journal/Conference]. \href{[DOI_URL]}{DOI link}
-\end{itemize}
-
-% ============================================================
-%     HONORS AND AWARDS (optional)
-% ============================================================
-
-\section{Honors and Awards}
-\vspace{1pt}
-\begin{itemize}
-\item{\textbf{[Award Name]} -- [Event/Organization] ([Year]).}
-\end{itemize}
-
-% ============================================================
-%     REFERENCES
-% ============================================================
-
-\section{References}
-\vspace{1pt}
-\begin{itemize}
-\item{Available upon request.}
+\item Vietnamese (native); English — IELTS Academic Overall Band 7.5
 \end{itemize}
 
 \end{document}

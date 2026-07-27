@@ -12,10 +12,10 @@ Follow these steps **in order**.
 
 `$ARGUMENTS` may contain:
 
-- Nothing → rank all jobs with status `new` in `job_scraper/seen_jobs.json`
-- A focus area (e.g. `/rank data science`) → rank only jobs whose title or stored fit-notes match the focus
-- `--all` → re-rank every job that has not been applied to, including previously ranked ones (useful after the profile changes)
-- `--top <N>` → shortlist size (default 5)
+- Nothing â†’ rank all jobs with status `new` in `job_scraper/seen_jobs.json`
+- A focus area (e.g. `/rank data science`) â†’ rank only jobs whose title or stored fit-notes match the focus
+- `--all` â†’ re-rank every job that has not been applied to, including previously ranked ones (useful after the profile changes)
+- `--top <N>` â†’ shortlist size (default 5)
 
 ---
 
@@ -35,7 +35,7 @@ State how many jobs will be ranked before proceeding.
 
 ## Step 2: Batch-Fetch and Score
 
-Dispatch parallel `general-purpose` agents via the **Agent tool**, ~5 jobs per agent (a single agent is fine for ≤5 jobs). Token-efficiency rules, consistent with `/apply`:
+Dispatch parallel `general-purpose` agents via the **Agent tool**, ~5 jobs per agent (a single agent is fine for â‰¤5 jobs). Token-efficiency rules, consistent with `/apply`:
 
 - Pass each agent everything it needs **inline in the prompt** - the job list (title, company, URL) and a compact scoring rubric extracted from the files you read in Step 1: the strong/moderate/weak skill match areas, direct/adjacent experience domains, behavioral thrive/drain factors, career goals, deal-breakers, and the location constraints. Do **not** make agents re-read the profile files.
 - Agents fetch each posting URL with WebFetch and score **only from actually fetched content**. If a URL is dead, redirects to a listing page, or the posting has expired, the agent marks that job `expired` - it never scores from the title alone and never fabricates posting content.
@@ -47,7 +47,7 @@ Each agent returns a JSON array, one object per job:
 {
   "key": "<the job's key in seen_jobs.json>",
   "status": "scored" | "expired",
-  "scores": { "technical": 0-100, "experience": 0-100, "behavioral": 0-100, "career": 0-100 },
+  "scores": { "technical": 0-100, "projectEvidence": 0-100, "eligibility": 0-100, "learningEnvironment": 0-100, "career": 0-100, "communication": 0-100 },
   "location": "PASS" | "FAIL" | "FLAG",
   "deadline": "YYYY-MM-DD" | null,
   "strengths": ["1-3 bullets, grounded in the posting text"],
@@ -64,10 +64,10 @@ Scoring uses the dimension definitions from `04-job-evaluation.md` verbatim. The
 
 Back in the main context, for each scored job:
 
-1. Compute the overall score with the weighting from `04-job-evaluation.md` (Technical 30%, Experience 25%, Behavioral 15%, Career Alignment 30%; location is unweighted).
+1. Compute the overall score with the weighting from `04-job-evaluation.md` (Technical 25%, Project Evidence 25%, Intern/Fresher Eligibility 15%, Learning Environment 15%, Career Alignment 10%, English/Communication 10%; hard gates remain unweighted vetoes).
 2. Map to the framework's verdict bands (Strong Fit 75+, Good Fit 60-74, Moderate Fit 45-59, Weak Fit 30-44, Poor Fit <30).
-3. **Location veto:** `FAIL` (e.g. requires relocation) excludes the job from the shortlist no matter the score - list it separately with the reason. `FLAG` (e.g. heavy travel) stays in the ranking but carries a visible ⚠ marker for the user to judge.
-4. **Deadline urgency:** a deadline within 7 days gets a 🔥 marker and wins ties. A deadline that has already passed moves the job to `expired`.
+3. **Location veto:** `FAIL` (e.g. requires relocation) excludes the job from the shortlist no matter the score - list it separately with the reason. `FLAG` (e.g. heavy travel) stays in the ranking but carries a visible âš  marker for the user to judge.
+4. **Deadline urgency:** a deadline within 7 days gets a ðŸ”¥ marker and wins ties. A deadline that has already passed moves the job to `expired`.
 
 Sort by overall score (descending), urgency as tiebreaker.
 
@@ -95,7 +95,7 @@ Ranked <N> new postings (<X> shortlisted, <Y> below threshold, <Z> expired/vetoe
 
 | # | Score | Verdict | Title | Company | Location | Deadline | | URL |
 |---|-------|---------|-------|---------|----------|----------|---|-----|
-| 1 | 78 | Strong Fit | ... | ... | ... | ... | 🔥 | [Link](...) |
+| 1 | 78 | Strong Fit | ... | ... | ... | ... | ðŸ”¥ | [Link](...) |
 
 ### Why these ranked highest
 **1. <Title> at <Company> (78)** - [2-3 strength bullets and the honest gap, from the agent's findings]

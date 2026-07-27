@@ -1,201 +1,191 @@
 ---
 framework_version: 1.1.0
+careerpilot_profile_version: 1.0.0
 ---
 
-# Job Evaluation Framework
+# CareerPilot Job Evaluation Framework — Nguyen Hoang Long
 
-<!-- SETUP: Skill match areas and career goals are personalized by running /setup -->
+## 1. Hard gates — run before scoring
 
-## Eligibility Gate — run before scoring
+### Candidate availability
 
-If the candidate is not a citizen or permanent resident of the country they are applying in, run this first. It is a hard filter, not a scoring dimension, and it is separate from work-permit *timing*: timing asks "can they work the required hours yet?", eligibility asks "are they permitted to hold this job at all?". A candidate can pass timing and still be categorically excluded.
+- Available from **August 2026**
+- Available **3-4 working days per week**
+- A role requiring five fixed weekdays with no flexibility is **FAIL**
+- A role that says full-time but invites schedule discussion is **FLAG — verify before drafting**
+- A start date before August 2026 is **FAIL or FLAG** depending on whether negotiation is explicitly possible
 
-Read the posting's eligibility / work rights / "who can apply" section **verbatim** and classify:
+### Candidate level
 
-| Posting wording | Verdict |
-|-----------------|---------|
-| Names a **citizenship or permanent-residency requirement** ("must be a citizen of X", "permanent resident", "PR required", "full working rights" where the employer means citizen/PR) | **FAIL — hard stop.** Do not score, do not draft. Quote the exact wording back to the user. |
-| Requires a **security clearance** at any level | **FAIL** in most countries, since clearance is normally gated on citizenship. Verify the specific scheme rather than assuming. |
-| **Explicitly names** the candidate's permit class, or says "international applicants welcome", "visa holders considered", "we sponsor" | **PASS** — verified acceptance. Worth noting as a positive in the application. |
-| **Silent** on citizenship or residency | **PROCEED, but mark unverified.** Check the employer's own careers or international-applicant page before drafting. |
+- Current Information Technology student; expected graduation 2027
+- Roles that accept interns, students, freshers, or junior candidates: **PASS**
+- Completed-degree requirement: **FAIL** unless the wording clearly accepts final-year students
+- More than one year of commercial experience as a hard requirement: normally **FAIL**
+- Experience stated as preferred, not required: **PROCEED with an honest gap**
 
-**Two rules that are easy to get wrong:**
+### Location and work mode
 
-1. **Silence is not permission.** Large graduate programs frequently gate eligibility on their own website rather than in the job ad. Highest-risk categories: professional-services firms, government and defence, banking, telecommunications, and anything touching critical infrastructure.
-2. **A company-wide "we accept international applicants" statement is not role-level permission.** The common pattern is a general welcome followed by a *named list* of the specific programs or service lines it covers. Confirm the **specific posting or stream** appears on that list before drafting.
+- Ho Chi Minh City onsite: **PASS**, subject to practical commute
+- Hybrid in Ho Chi Minh City: **PASS**
+- Remote from Vietnam: **PASS**
+- Mandatory relocation outside Ho Chi Minh City for a non-remote role: **FAIL**
+- District-level commute remains **UNKNOWN** until a home-origin preference is configured
 
-**Report an eligibility failure to the user with the quoted source** rather than silently dropping the role. They may know something about their own status that the profile does not record.
+### Role relevance
 
-If the candidate's permit also constrains *hours* or *start date* (a student visa with a term-time cap, a permit that begins on graduation), record that as a second gate under this section during `/setup`, with the specific dates. Do not merge it with the eligibility question above — they fail for different reasons and need different answers.
+- Role must contain genuine software-development, testing, technical implementation, or closely related engineering work
+- Pure data entry, generic administration, sales-only, or unrelated operations work: **FAIL**
+- Internship with no mentor, no technical feedback, and no relevant engineering tasks: **FAIL or strong negative flag**
 
-A role that fails this gate is not scored and not drafted. Everything below applies only to roles that pass it.
+### Work rights
 
-## Scoring Dimensions
+For Vietnam-based roles, do not invent a citizenship or permit issue. If a posting states a special work-right requirement, quote it and ask the user to confirm.
 
-Evaluate each job posting against these five dimensions:
+A failed hard gate is not scored. Report the exact reason.
 
-### 1. Technical Skills Match (0-100)
-How well do the required/preferred skills align with the candidate's capabilities?
+## 2. Scoring dimensions
 
-| Score | Meaning |
-|-------|---------|
-| 80-100 | Core requirements are primary skills |
-| 60-79 | Most requirements match, 1-2 gaps that are learnable |
-| 40-59 | Partial match, significant upskilling needed |
-| 0-39 | Fundamental mismatch |
+### A. Technical Skills Match — 25%
 
-**Strong match areas:** [YOUR_PRIMARY_SKILLS]
-**Moderate match areas:** [YOUR_SECONDARY_SKILLS]
-**Weak match areas:** [SKILLS_YOU_LACK]
+Assess required and preferred technologies against verified skills.
 
-### 2. Experience Match (0-100)
-Does work history align with what they're looking for?
+Strong areas:
 
-| Score | Meaning |
-|-------|---------|
-| 80-100 | Direct experience in the same domain and role type |
-| 60-79 | Related experience, transferable skills clear |
-| 40-59 | Adjacent experience, would need to make the case |
-| 0-39 | Unrelated experience |
+- HTML, CSS, JavaScript
+- Vue.js/Vue 3, Vite, Bootstrap, responsive UI
+- Node.js, Express.js, REST APIs, JWT
+- MySQL, SQL, ERD design, normalization, relationships
 
-**Strong:** [YOUR_DIRECT_EXPERIENCE_DOMAINS]
-**Moderate:** [YOUR_ADJACENT_EXPERIENCE]
-**Entry-level:** [ROLES_WITH_LIMITED_EXPERIENCE]
+Moderate/adjacent areas:
 
-### 3. Behavioral/Culture Fit (0-100)
-Does the role and company culture match the behavioral profile?
+- Laravel/PHP
+- Python, ML/NLP fundamentals
+- AWS basics
 
-| Score | Meaning |
-|-------|---------|
-| 80-100 | Culture strongly matches behavioral preferences |
-| 60-79 | Mixed signals but mostly compatible |
-| 40-59 | Some friction areas |
-| 0-39 | Significant culture mismatch |
+Unverified or current gaps:
 
-**Red flags to research:** Department disorganization, work dominated by maintenance over development, poor chemistry with leadership, culture mismatches. Check reviews, media coverage, LinkedIn connections, and network contacts for insider perspective.
+- React and TypeScript as primary production skills
+- Java/Spring, .NET, mobile development, DevOps ownership
+- advanced automated testing and production CI/CD
 
-### 4. Location & Logistics (Pass/Fail + Notes)
-- Within commute range: PASS
-- Remote with occasional office: PASS
-- Requires relocation: FAIL (deal-breaker)
-- Frequent international travel: FLAG (discuss with user)
+### B. Project Evidence Match — 25%
 
-### 5. Career Alignment & Motivation (0-100)
-Does this role advance career goals and contain tasks that energize?
+Score how directly verified projects demonstrate the posting's work.
 
-| Score | Meaning |
-|-------|---------|
-| 80-100 | Strongly aligned with career direction, clear growth path |
-| 60-79 | Good role but only partially aligned with long-term goals |
-| 40-59 | Decent job but doesn't build toward career goals |
-| 0-39 | Dead end or backwards step |
+- 80-100: FoodStory or another verified project directly demonstrates most core responsibilities
+- 60-79: strong adjacent evidence with one or two learnable gaps
+- 40-59: academic exposure exists but little implementation evidence
+- 0-39: no relevant project evidence
 
-**Career goals:**
-- [YOUR_CAREER_GOAL_1]
-- [YOUR_CAREER_GOAL_2]
-- [YOUR_CAREER_GOAL_3]
+Projects must not be described as commercial employment.
 
-**Motivation filter:** Evaluate not just whether you *can* do the tasks, but whether the tasks will *energize* you. Consider:
-- Tasks that energize: [YOUR_ENERGIZING_TASKS]
-- Tasks that drain: [YOUR_DRAINING_TASKS]
-- Non-task factors: leadership style, department culture, company values, degree of autonomy
+### C. Intern/Fresher Eligibility — 15%
 
-**Life situation alignment:** Consider personal constraints:
-- **Security**: [YOUR_FINANCIAL_SITUATION_CONTEXT]
-- **Flexibility**: [YOUR_SCHEDULE_CONSTRAINTS]
-- **Professional development**: [YOUR_GROWTH_PRIORITIES]
+- 80-100: explicitly accepts current students/freshers and supports 3-4 days/week from August 2026
+- 60-79: accepts interns but schedule or start date needs confirmation
+- 40-59: junior role with flexible wording but unclear student eligibility
+- 0-39: conflicts with candidate level or schedule; hard conflicts should already have failed the gate
 
-### 6. Salary Benchmark (Optional)
+### D. Learning Environment and Mentorship — 15%
 
-If the salary lookup tool is configured (`salary_data.json` exists), look up the company:
-```
-python salary_lookup.py "<Company Name>" --json
-```
+Use only posting or verified company evidence.
 
-If a city is known from the posting, add `--city "<City>"` to narrow results.
+Positive evidence:
 
-Present findings as:
-```
-### Salary Benchmark
-| Metric | Value |
-|--------|-------|
-| [Category] index | XX.X (+/-X.X% vs baseline) |
-| Overall index | XX.X (+/-X.X% vs baseline) |
-```
+- named mentor or senior support
+- code review and pull requests
+- structured onboarding
+- real engineering team
+- testing and CI/CD exposure
+- increasing responsibility
+- conversion opportunity
 
-Interpret results relative to the baseline defined in the data file's metadata. For index-based data, higher typically means above-market compensation.
+Unknown is not positive. Mark unknown rather than guessing.
 
-If the salary tool is not configured, skip this section.
+### E. Career Alignment — 10%
 
-## Output Format
+Highest alignment:
 
-Present the evaluation as:
+1. Full-stack/Web Developer internship
+2. Software Engineer internship
+3. Backend internship
+4. Frontend internship
+5. AI/ML internship when project-level ML evidence is accepted
 
-```
+Prefer roles that strengthen professional full-stack depth, engineering workflow, testing, and deployment.
+
+### F. English and Communication — 10%
+
+- Strong evidence: IELTS Academic 7.5, English documentation/presentation capability
+- Score against the posting's actual communication requirements
+- Do not treat IELTS alone as proof of professional stakeholder experience
+
+## 3. Weighting
+
+- Technical Skills: 25%
+- Project Evidence: 25%
+- Intern/Fresher Eligibility: 15%
+- Learning Environment and Mentorship: 15%
+- Career Alignment: 10%
+- English and Communication: 10%
+
+## 4. Verdict thresholds
+
+- **Strong Fit (75+)** — prioritize and tailor carefully
+- **Good Fit (60-74)** — apply and address gaps
+- **Moderate Fit (45-59)** — apply only if learning value or strategic benefit is clear
+- **Weak Fit (30-44)** — usually skip
+- **Poor Fit (<30)** — skip
+
+Hard-gate failures override all scores.
+
+## 5. Output format
+
+```markdown
 ## Job Fit Evaluation: [Role] at [Company]
 
-| Dimension | Score | Notes |
-|-----------|-------|-------|
-| Technical Skills | XX/100 | [brief note] |
-| Experience Match | XX/100 | [brief note] |
-| Behavioral Fit | XX/100 | [brief note] |
-| Location | PASS/FAIL | [brief note] |
-| Career Alignment | XX/100 | [brief note] |
+### Eligibility and logistics
+| Gate | Result | Evidence |
+|---|---|---|
+| Student/fresher eligibility | PASS/FLAG/FAIL | ... |
+| 3-4 day schedule | PASS/FLAG/FAIL | ... |
+| Start from August 2026 | PASS/FLAG/FAIL | ... |
+| HCMC/hybrid/remote | PASS/FLAG/FAIL | ... |
+| Relevant engineering work | PASS/FLAG/FAIL | ... |
 
-**Overall Score: XX/100** (weighted average of scored dimensions)
+### Fit score
+| Dimension | Score | Evidence and gaps |
+|---|---:|---|
+| Technical Skills | XX/100 | ... |
+| Project Evidence | XX/100 | ... |
+| Intern/Fresher Eligibility | XX/100 | ... |
+| Learning Environment | XX/100 | ... |
+| Career Alignment | XX/100 | ... |
+| English & Communication | XX/100 | ... |
 
-### Verdict: [Strong Fit / Good Fit / Moderate Fit / Weak Fit / Poor Fit]
+**Overall:** XX/100 — [Strong/Good/Moderate/Weak/Poor Fit]
 
-### Key Strengths for This Role
-- [bullet points]
+### Verified strengths
+- ...
 
-### Gaps to Address
-- [bullet points]
+### Honest gaps
+- ...
+
+### Unknowns to ask the employer
+- ...
 
 ### Recommendation
-[1-2 sentences: apply/skip/apply with caveats]
-
-### Company Research Checklist
-- [ ] Checked company website (mission, values, recent news)
-- [ ] Checked review sites (Glassdoor, Jobindex, etc.)
-- [ ] Checked LinkedIn for team size, recent hires, connections
-- [ ] Checked media for restructuring, growth, or workplace issues
-- [ ] Identified network contacts who may know the team/manager
+[Apply / apply after clarification / skip]
 ```
 
-## Weighting
-- Technical Skills: 30%
-- Experience Match: 25%
-- Behavioral Fit: 15%
-- Career Alignment: 30%
+## 6. Employer questions when information is missing
 
-(Location is pass/fail, not weighted)
+Use only substantive questions:
 
-## Thresholds
-- **Strong Fit** (75+): Definitely apply, tailor everything
-- **Good Fit** (60-74): Apply, address gaps in cover letter
-- **Moderate Fit** (45-59): Consider carefully, discuss with user
-- **Weak Fit** (30-44): Probably skip unless strategic reasons
-- **Poor Fit** (<30): Skip
+- Can the internship be completed 3-4 days per week from August 2026?
+- How are interns mentored and how often is code reviewed?
+- What tasks would the intern own in the first two months?
+- Does the team use pull requests, automated tests, and CI/CD?
+- Is the role onsite, hybrid, or remote in practice?
 
-## Pre-Application: Call the Employer (Best Practice)
-
-Before writing the application, consider whether the candidate should call the contact person listed in the posting. **Only call if there are substantive questions** - never call just to "be remembered."
-
-### When to Suggest Calling
-- The posting has unclear or ambiguous requirements
-- It's unclear which competencies are essential vs. nice-to-have
-- The role description is vague about day-to-day tasks
-- There's a named contact person who invites questions
-
-### Good Questions to Ask
-- "What are the primary challenges in this role?"
-- "How is time typically divided across the listed responsibilities?"
-- "Which competencies are most critical for success in this position?"
-- "What does success look like in the first 6-12 months?"
-
-### Rules for the Call
-- Prepare a 30-second "elevator pitch" about your background in case they ask
-- The call's purpose is **gathering information**, not delivering a pitch
-- Take notes - use what you learn to tailor the application
-- Reference the conversation naturally in the cover letter ("After speaking with [name], I was especially drawn to...")
+Do not contact an employer merely to be remembered.
