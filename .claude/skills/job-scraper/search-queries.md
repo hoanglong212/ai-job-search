@@ -1,81 +1,130 @@
-# Search Queries for Job Scraper
+# Search Queries — Nguyen Hoang Long
 
-<!-- SETUP: Customize these queries based on your skills, target roles, and location -->
+## Candidate constraints
 
-## Installed portal CLIs (primary for `/scrape`)
+- Primary role: Full-stack Developer Intern / Web Developer Intern
+- Secondary roles: Software Engineer Intern, Backend Intern, Frontend Intern
+- Conditional role: AI/ML Intern where project-level evidence is accepted
+- Location: Ho Chi Minh City, Vietnam
+- Work modes: onsite HCMC, hybrid, remote from Vietnam
+- Availability: 3-4 days per week from August 2026
+- Recency: normally last 14 days
 
-`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. Shipped country-agnostic CLIs include `linkedin-search` and `freehire-search`; Danish demos and any skill you add with `/add-portal` are included the same way. You do **not** need a matching `site:` line below for those CLIs to run.
+## Installed portal tools
 
-The `site:` query templates in this file are the **WebSearch fallback** — for portals without a CLI, company career pages, or when a CLI fails.
+Keep `linkedin-search` and `freehire-search` enabled for low-volume personal use. Disable the Danish portal examples in this fork. Manual import remains the primary reliable fallback.
 
-## Search Sites
+## Primary public search sites
 
-Primary (your market's job boards - scaffold one with `/add-portal`):
-- **[YOUR_JOB_BOARD]** - your market's largest general job board
-- **linkedin.com/jobs** - LinkedIn job listings (filter: [YOUR_COUNTRY] / [YOUR_CITY]); also covered by `linkedin-search` CLI
-- **[YOUR_INDUSTRY_JOB_BOARD]** - a niche/industry board for your field (optional)
-- **[YOUR_ADDITIONAL_JOB_BOARD]** - another major board for your market (optional)
+- ITviec
+- LinkedIn Jobs
+- TopCV
+- CareerViet
+- Glints Vietnam
+- Official company career pages
 
-Secondary (company career pages via Google):
-- Direct Google searches with `site:` filters for known target companies
+These are search targets, not blanket permission to scrape. Use WebSearch/manual import unless a reviewed adapter explicitly allows access.
 
-## Query Categories
+## Priority 1 — Full-stack internship
 
-Queries are grouped by priority. Each query should be combined with your location terms (e.g. your city, region, or metro area) where the site supports it.
-
-### Priority 1: [YOUR_PRIMARY_ROLE_TYPE]
-
-These match your strongest and most desired career direction.
-
-```
-site:[YOUR_JOB_BOARD] "[YOUR_PRIMARY_JOB_TITLE]" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_KEY_SKILL]" [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_PRIMARY_JOB_TITLE]" [YOUR_COUNTRY]
-```
-
-### Priority 2: [YOUR_DOMAIN_EXPERTISE]
-
-These match your domain expertise.
-
-```
-site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] OR [YOUR_REGION]
-site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_2] [YOUR_COUNTRY]
-site:linkedin.com/jobs [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] [YOUR_COUNTRY]
+```text
+site:itviec.com "Full Stack" intern "Ho Chi Minh"
+site:itviec.com "Web Developer" intern "Ho Chi Minh"
+site:linkedin.com/jobs "Full Stack Developer Intern" "Ho Chi Minh City"
+site:linkedin.com/jobs "Web Developer Intern" "Ho Chi Minh City"
+site:topcv.vn "thực tập sinh fullstack" "Hồ Chí Minh"
+site:careerviet.vn "Full Stack Intern" "Ho Chi Minh"
+site:glints.com/vn "Full Stack" intern "Ho Chi Minh"
 ```
 
-### Priority 3: [YOUR_ADJACENT_ROLE_TYPE]
+LinkedIn CLI examples:
 
-Adjacent roles you could pivot into.
-
-```
-site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_1]" [YOUR_KEY_SKILL] [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_2]" [YOUR_KEY_SKILL] [YOUR_CITY]
+```bash
+bun run .agents/skills/linkedin-search/cli/src/cli.ts search -q "full stack developer intern" -l "Ho Chi Minh City, Vietnam" --jobage 14 --limit 20 --format json
+bun run .agents/skills/linkedin-search/cli/src/cli.ts search -q "web developer intern" -l "Ho Chi Minh City, Vietnam" --jobage 14 --limit 20 --format json
 ```
 
-### Priority 4: Broader Technical / Consulting
+## Priority 2 — Software engineering internship
 
-Wider net for general technical roles.
-
+```text
+site:itviec.com "Software Engineer Intern" "Ho Chi Minh"
+site:linkedin.com/jobs "Software Engineer Intern" "Ho Chi Minh City"
+site:topcv.vn "thực tập sinh lập trình" "Hồ Chí Minh"
+site:careerviet.vn "Software Intern" "Ho Chi Minh"
 ```
-site:[YOUR_JOB_BOARD] [YOUR_KEY_SKILL] developer [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_KEY_SKILL] developer" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "technical consultant" [YOUR_DOMAIN] [YOUR_CITY]
+
+## Priority 3 — Backend and Frontend
+
+```text
+site:itviec.com "Backend Intern" Node.js "Ho Chi Minh"
+site:itviec.com "Frontend Intern" Vue "Ho Chi Minh"
+site:linkedin.com/jobs "Backend Developer Intern" Node.js "Ho Chi Minh City"
+site:linkedin.com/jobs "Frontend Developer Intern" Vue "Ho Chi Minh City"
+site:topcv.vn "thực tập sinh NodeJS" "Hồ Chí Minh"
+site:topcv.vn "thực tập sinh VueJS" "Hồ Chí Minh"
 ```
 
-## Location Filter
+## Priority 4 — Conditional AI/ML internship
 
-When evaluating results, verify the job location is within reasonable commute distance from your home. Define acceptable areas:
-- [YOUR_CITY] and surrounding areas
-- [ACCEPTABLE_AREA_1]
-- [ACCEPTABLE_AREA_2]
-- [BORDERLINE_AREA] (borderline - ~X min by transit)
-- [TOO_FAR_AREA] (too far)
+```text
+site:linkedin.com/jobs "AI Engineer Intern" Python "Ho Chi Minh City"
+site:itviec.com "AI Intern" Python "Ho Chi Minh"
+site:topcv.vn "thực tập sinh AI" Python "Hồ Chí Minh"
+```
 
-## Date Filter
+Only prioritize postings that accept student projects as evidence and do not require advanced research or production ML experience.
 
-Only include jobs posted within the last 14 days, or with an application deadline that has not yet passed. If a posting date cannot be determined, include it but flag as "date unknown".
+## Part-time and flexible variants
 
-## Adapting Queries
+For each promising category, also search:
 
-If the user specifies a focus area, select queries from the matching category and also generate 2-3 custom queries for that focus. For example:
-- "/scrape [focus_area]" -> relevant category queries + custom focus-specific queries
+```text
+"part-time" intern developer "Ho Chi Minh"
+"3 days" internship developer Vietnam
+"4 days" internship software Vietnam
+hybrid intern developer "Ho Chi Minh"
+remote intern developer Vietnam
+"bán thời gian" "thực tập sinh lập trình" "Hồ Chí Minh"
+```
+
+## Company-career search
+
+```text
+site:boards.greenhouse.io intern software Vietnam
+site:jobs.lever.co intern developer Vietnam
+site:careers.* "software intern" Vietnam
+```
+
+Use official company pages when a portal result is unclear or expired.
+
+## Filtering rules
+
+Reject or heavily flag:
+
+- five fixed weekdays with no flexibility
+- start before August 2026 with no negotiation
+- completed degree required
+- more than one year commercial experience required
+- relocation outside HCMC for non-remote work
+- non-development or data-entry internship
+
+Prefer:
+
+- clear mentor/code-review arrangements
+- real frontend/backend/API/database work
+- current-student eligibility
+- hybrid or remote flexibility
+- testing, Git, pull requests, and CI/CD exposure
+
+## Result presentation
+
+Every result must show:
+
+- posting date or `date unknown`
+- role, company, and location
+- onsite/hybrid/remote
+- schedule compatibility: pass/flag/fail
+- student eligibility: pass/flag/fail
+- quick fit
+- source URL
+- unknowns to clarify

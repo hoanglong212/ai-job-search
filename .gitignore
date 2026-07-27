@@ -95,3 +95,8 @@ upskill/*.md
 
 # Brainstorm mockups (superpowers visual companion) - never ship
 .superpowers/
+
+# CareerPilot private local profile data
+documents/private/**
+!documents/private/README.md
+!documents/private/.gitkeep
