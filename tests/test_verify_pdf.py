@@ -4,7 +4,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.verify_pdf import VerificationError, parse_page_count, run_tool, verify_pdf
+from tools.verify_pdf import (
+    VerificationError,
+    parse_page_count,
+    read_private_contact,
+    run_tool,
+    verify_pdf,
+)
 
 
 class ParsePageCountTests(unittest.TestCase):
@@ -64,6 +70,46 @@ class VerifyPdfTests(unittest.TestCase):
         with self.assertRaisesRegex(VerificationError, "PDF does not exist"):
             verify_pdf(Path(self.temp_dir.name) / "missing.pdf")
 
+    @patch("tools.verify_pdf.run_tool")
+    def test_accepts_ats_readable_text_and_private_contact_without_logging_values(
+        self, mock_run_tool
+    ):
+        contact = Path(self.temp_dir.name) / "contact.md"
+        contact.write_text(
+            "# Private\n\n- **Phone:** +00 1234 5678\n"
+            "- **Email:** synthetic@example.invalid\n",
+            encoding="utf-8",
+        )
+        mock_run_tool.return_value = (
+            "SYNTHETIC TEST ARTIFACT +00 1234 5678 synthetic@example.invalid"
+        )
+        verify_pdf(
+            self.pdf,
+            min_chars=20,
+            private_contact_file=contact,
+            ats_readable=True,
+        )
+
+    @patch("tools.verify_pdf.run_tool")
+    def test_rejects_unmapped_ats_glyphs(self, mock_run_tool):
+        mock_run_tool.return_value = "Readable text with (cid:123) inside"
+        with self.assertRaisesRegex(VerificationError, "unmapped"):
+            verify_pdf(self.pdf, ats_readable=True)
+
+    @patch("tools.verify_pdf.run_tool")
+    def test_private_contact_failure_does_not_echo_the_value(self, mock_run_tool):
+        contact = Path(self.temp_dir.name) / "contact.md"
+        contact.write_text(
+            "- **Phone:** +00 1234 5678\n"
+            "- **Email:** synthetic@example.invalid\n",
+            encoding="utf-8",
+        )
+        mock_run_tool.return_value = "Readable text without contact details"
+        with self.assertRaises(VerificationError) as raised:
+            verify_pdf(self.pdf, private_contact_file=contact)
+        self.assertNotIn("synthetic@example.invalid", str(raised.exception))
+        self.assertNotIn("+00 1234 5678", str(raised.exception))
+
 
 class RunToolTests(unittest.TestCase):
     @patch("tools.verify_pdf.subprocess.run", side_effect=FileNotFoundError)
@@ -79,6 +125,21 @@ class RunToolTests(unittest.TestCase):
 
         with self.assertRaisesRegex(VerificationError, "invalid PDF"):
             run_tool(["pdfinfo", "example.pdf"])
+
+
+class PrivateContactTests(unittest.TestCase):
+    def test_reads_expected_bold_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            contact = Path(directory) / "contact.md"
+            contact.write_text(
+                "- **Phone:** +00 1234 5678\n"
+                "- **Email:** synthetic@example.invalid\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                read_private_contact(contact),
+                ("+00 1234 5678", "synthetic@example.invalid"),
+            )
 
 
 if __name__ == "__main__":
