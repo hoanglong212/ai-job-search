@@ -99,6 +99,22 @@ EOF
 
 #### Windows: Basic MiKTeX
 
+For the reproducible CareerPilot setup, run the checked-in PowerShell installer
+from the repository root:
+
+```powershell
+.\tools\setup_windows_document_runtime.ps1
+```
+
+It confirms and installs these exact user-scoped `winget` packages:
+
+- `MiKTeX.MiKTeX` version `25.12`
+- `oschwartz10612.Poppler` version `25.07.0-0`
+
+The script refreshes PATH only for its own process and enables MiKTeX's
+user-level automatic package installation. Installed binaries and machine paths
+remain outside the repository.
+
 The full MiKTeX installer bundles every CTAN package and works out of the box, but the smaller [Basic MiKTeX](https://miktex.org/download) installer (`basic-miktex-*.exe`) only ships a minimal package set and needs a couple of one-time settings before the stock templates compile.
 
 By default, MiKTeX installs missing packages on demand but pops up a GUI prompt for each one — which blocks non-interactive terminals (including Claude Code's Bash tool). Turn that into a silent auto-install instead:
@@ -148,8 +164,27 @@ Push-Location $SmokeDir; xelatex -interaction=nonstopmode -halt-on-error cover_s
 - **macOS:** `brew install poppler`
 - **Debian/Ubuntu:** `sudo apt install poppler-utils`
 - **Windows:** `choco install poppler`
+- **Windows (`winget`, reproducible repo setup):**
+  `winget install --exact --id oschwartz10612.Poppler --version 25.07.0-0 --scope user`
 
 If `pdftotext` is missing, `/apply` skips the mechanical check with a warning and falls back to a visual keyword review — everything else works normally.
+
+### Synthetic document validation
+
+After configuring private contact details in the ignored
+`documents/private/contact.md`, validate the complete local document path without
+using a real vacancy:
+
+```powershell
+.\tools\compile_synthetic_documents.ps1
+```
+
+This command uses only the checked-in synthetic Full-stack Intern fixture. It
+generates ignored test-only `.tex` and PDF files, compiles the CV with `lualatex`
+and the cover letter with `xelatex`, requires one page each, verifies readable
+ATS text and private contact presence without printing the contact values, and
+removes intermediate build logs. It never submits, emails, uploads, or sends an
+application.
 
 ## 2. Fork and clone
 
@@ -247,19 +282,23 @@ This creates `salary_data.json` which the `/apply` workflow uses for salary benc
 
 ## 6. Test the workflow
 
-Find a job posting you're interested in, then:
+The reliable primary path is to paste a full job description:
 
 ```
-/apply https://jobindex.dk/job/1234567
+/scrape [paste job posting text here]
+/rank
 ```
 
-Or paste the job description directly:
+Then use `/apply` on the selected manual import. A source URL is optional. You can
+also validate the complete import/gate/rank/recommendation path without writing
+application documents:
 
-```
-/apply [paste job posting text here]
+```bash
+python tools/job_workflow.py dry-run --file tests/fixtures/synthetic_fullstack_intern_hcmc.md --json
 ```
 
-Claude will:
+The checked-in fixture is synthetic test data, not a real open vacancy. For a real
+posting, Claude will:
 1. Evaluate the fit against your profile
 2. Ask if you want to proceed
 3. Draft a tailored CV and cover letter
